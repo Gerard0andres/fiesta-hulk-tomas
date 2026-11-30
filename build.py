@@ -66,15 +66,15 @@ def build(output, config, web_origin=None):
   <meta property="og:title" content="Fiesta Hulk de Tomás Ignacio">
   <meta property="og:description" content="¡Estás invitado a celebrar con Tomás!">
   <meta property="og:url" content="{page_url}">
-  <meta property="og:image" content="{origin}/assets/portada-whatsapp.jpg">
+  <meta property="og:image" content="{origin}/assets/tomas-whatsapp-cuadrada.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tomás Ignacio vestido de Hulk en su invitación de cumpleaños">'''
+  <meta property="og:image:width" content="720">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Tomás Ignacio vestido de Hulk. Presiona acá para abrir la invitación">'''
 
     origin = web_origin.rstrip("/") if web_origin else None
     if origin:
-        media("portada-whatsapp.jpg", "image/jpeg")
+        media("tomas-whatsapp-cuadrada.jpg", "image/jpeg")
     source = ROOT / "src"
     css = (source / "style.css").read_text(encoding="utf-8")
     css = css.replace("@@FONT@@", media("comic.woff", "font/woff"))
@@ -102,9 +102,10 @@ def build(output, config, web_origin=None):
             **content,
             **{key: "../" + content[key] for key in ("MUSIC", "HULK", "COVER", "JUMP", "WAVE")},
             "CSS": css.replace('url("assets/comic.woff")', 'url("../assets/comic.woff")'),
-            "PREVIEW": share_metadata(origin + "/compartir/", origin),
         }
-        write_page(output.parent / "compartir" / "index.html", share_content)
+        for route in ("compartir", "invitacion"):
+            share_content["PREVIEW"] = share_metadata(f"{origin}/{route}/", origin)
+            write_page(output.parent / route / "index.html", share_content)
 
 
 if __name__ == "__main__":
