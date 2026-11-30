@@ -61,18 +61,20 @@ def build(output, config, web_origin=None):
         copyfile(ROOT / "assets" / filename, target)
         return "assets/" + filename
 
-    preview = ""
-    if web_origin:
-        origin = web_origin.rstrip("/")
-        preview = f'''<meta property="og:type" content="website">
+    def share_metadata(page_url, origin):
+        return f'''<meta property="og:type" content="website">
   <meta property="og:title" content="Fiesta Hulk de Tomás Ignacio">
   <meta property="og:description" content="¡Estás invitado a celebrar con Tomás!">
-  <meta property="og:url" content="{origin}/">
-  <meta property="og:image" content="{origin}/assets/tomas-hulk-portada.webp">
-  <meta property="og:image:width" content="1280">
-  <meta property="og:image:height" content="1920">
-  <meta property="og:image:alt" content="Tomás Ignacio vestido de Hulk">'''
+  <meta property="og:url" content="{page_url}">
+  <meta property="og:image" content="{origin}/assets/portada-whatsapp.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tomás Ignacio vestido de Hulk en su invitación de cumpleaños">'''
 
+    origin = web_origin.rstrip("/") if web_origin else None
+    if origin:
+        media("portada-whatsapp.jpg", "image/jpeg")
     source = ROOT / "src"
     css = (source / "style.css").read_text(encoding="utf-8")
     css = css.replace("@@FONT@@", media("comic.woff", "font/woff"))
@@ -86,11 +88,23 @@ def build(output, config, web_origin=None):
         "JUMP": media("tomas-salto.webp", "image/webp"),
         "WAVE": media("tomas-saludo.webp", "image/webp"),
         "EVENT": serialize(event_config(config)),
-        "PREVIEW": preview,
+        "PREVIEW": share_metadata(origin + "/", origin) if origin else "",
     }
-    html = re.sub(r"@@([A-Z]+)@@", lambda match: content[match[1]], html)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(html, encoding="utf-8")
+
+    def write_page(path, values):
+        markup = re.sub(r"@@([A-Z]+)@@", lambda match: values[match[1]], html)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(markup, encoding="utf-8")
+
+    write_page(output, content)
+    if origin:
+        share_content = {
+            **content,
+            **{key: "../" + content[key] for key in ("MUSIC", "HULK", "COVER", "JUMP", "WAVE")},
+            "CSS": css.replace('url("assets/comic.woff")', 'url("../assets/comic.woff")'),
+            "PREVIEW": share_metadata(origin + "/compartir/", origin),
+        }
+        write_page(output.parent / "compartir" / "index.html", share_content)
 
 
 if __name__ == "__main__":
