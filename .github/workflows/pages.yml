@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicacion.outputs.page_url }}
+      url: ${{ steps.publicacion.outputs.page_url || steps.reintento.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
       - name: Configurar GitHub Pages
@@ -43,6 +43,8 @@ jobs:
           for attempt in {1..12}; do
             count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --method GET -f name="$PAGES_ARTIFACT" --jq '.total_count' || true)
             if [ "$count" = 1 ]; then
+              # Pages consulta un catálogo distinto del que devuelve la API REST.
+              sleep 10
               exit 0
             fi
             sleep 5
@@ -51,6 +53,16 @@ jobs:
           exit 1
       - name: Publicar
         id: publicacion
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Esperar antes del reintento
+        if: steps.publicacion.outcome == 'failure'
+        run: sleep 15
+      - name: Reintentar publicación
+        id: reintento
+        if: steps.publicacion.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
