@@ -200,6 +200,37 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.scene').forEach(section => observer.observe(section));
 }
 
+const cover = document.querySelector('#inicio');
+const coverMotionToggle = cover.querySelector('.cover-motion-toggle');
+let letterIndex = 0;
+cover.querySelectorAll('.cover-word').forEach(word => {
+  const phrase = word.textContent;
+  const spoken = document.createElement('span');
+  spoken.className = 'cover-spoken';
+  spoken.textContent = phrase;
+  const line = document.createElement('span');
+  line.setAttribute('aria-hidden', 'true');
+  for (const glyph of phrase) {
+    const letter = document.createElement('span');
+    letter.className = 'cover-letter';
+    letter.textContent = glyph;
+    letter.style.setProperty('--letter-delay', (letterIndex++ * 58) + 'ms');
+    line.append(letter);
+  }
+  word.replaceChildren(spoken, line);
+});
+cover.classList.add('has-motion');
+coverMotionToggle.hidden = false;
+coverMotionToggle.addEventListener('click', () => {
+  const paused = cover.classList.toggle('motion-paused');
+  coverMotionToggle.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+});
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    cover.classList.toggle('cover-offscreen', !entry.isIntersecting);
+  }).observe(cover);
+}
+
 const hulkSticker = document.querySelector('.hulk-sticker');
 let hulkJump;
 hulkSticker.addEventListener('click', () => {

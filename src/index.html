@@ -26,9 +26,22 @@
   <section id="inicio" class="cover" aria-label="Tomás vestido de Hulk">
     <div class="comic-rays" aria-hidden="true"></div>
     <div class="cover-content">
-      <img class="cover-photo" src="@@COVER@@" alt="Tomás Ignacio sonriendo, vestido de Hulk y levantando los puños" width="1280" height="1920">
-      <div class="cover-sticker"><svg aria-hidden="true"><use href="#bolt"/></svg> ¡Atención, <span>superhéroes!</span></div>
+      <div class="cover-hero">
+        <div class="cover-energy" aria-hidden="true">
+          <i class="spark energy-spark"></i><i class="spark energy-spark"></i>
+          <i class="spark energy-spark"></i><i class="spark energy-spark"></i>
+        </div>
+        <div class="cover-frame">
+          <img class="cover-photo" src="@@COVER@@" alt="Tomás Ignacio sonriendo, vestido de Hulk y levantando los puños" width="1280" height="1920">
+        </div>
+      </div>
+      <div class="cover-sticker">
+        <svg aria-hidden="true"><use href="#bolt"/></svg>
+        <span class="cover-word">¡Atención,</span>
+        <span class="cover-word cover-word-accent">superhéroes!</span>
+      </div>
       <a class="scroll" href="#preparate">Desliza para seguir <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <button class="cover-motion-toggle" type="button" hidden>Pausar animación</button>
     </div>
   </section>
 
