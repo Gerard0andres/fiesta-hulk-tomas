@@ -271,43 +271,41 @@ function sayCoverGreeting() {
 
 function closeWallIntro() {
   cover.classList.remove('intro-ready', 'wall-breaking');
+  document.body.classList.remove('intro-locked');
   wallIntro.hidden = true;
-  if (document.activeElement === document.body) {
-    cover.querySelector('.scroll').focus({preventScroll:true});
-  }
+  cover.querySelector('.scroll').focus({preventScroll:true});
 }
 
-if (!location.hash || location.hash === '#inicio') {
-  wallIntro.hidden = false;
-  cover.classList.add('intro-ready');
-  wallIntro.querySelector('.wall-skip').addEventListener('click', closeWallIntro);
-  wallIntro.querySelector('.wall-open').addEventListener('click', () => {
-    if (motionPreference.matches) {
-      closeWallIntro();
-      sayCoverGreeting();
-      return;
-    }
-    wallControls.hidden = true;
-    cover.classList.remove('intro-ready');
-    cover.classList.add('wall-breaking');
-    playWallImpact();
+wallIntro.hidden = false;
+cover.classList.add('intro-ready');
+document.body.classList.add('intro-locked');
+wallIntro.querySelector('.wall-open').addEventListener('click', () => {
+  if (motionPreference.matches) {
+    closeWallIntro();
     sayCoverGreeting();
-    setTimeout(closeWallIntro, 1210);
-  }, {once:true});
-}
+    return;
+  }
+  wallControls.hidden = true;
+  cover.classList.remove('intro-ready');
+  cover.classList.add('wall-breaking');
+  playWallImpact();
+  sayCoverGreeting();
+  setTimeout(closeWallIntro, 1210);
+}, {once:true});
 
 const hulkSticker = document.querySelector('.hulk-sticker');
-let hulkJump;
+const cityArt = hulkSticker.closest('.city-art');
+let hulkCalmTimer;
 hulkSticker.addEventListener('click', () => {
-  if (motionPreference.matches || !hulkSticker.animate) return;
-  hulkJump?.cancel();
-  hulkJump = hulkSticker.animate([
-    {transform:'translateY(0) scale(1)', offset:0},
-    {transform:'translateY(1px) scale(1.08,.94)', offset:.18},
-    {transform:'translateY(-30px) rotate(-5deg) scale(1.04)', offset:.48},
-    {transform:'translateY(-11px) rotate(3deg)', offset:.72},
-    {transform:'translateY(0) scale(1)', offset:1}
-  ], {duration:660, easing:'ease-in-out'});
+  clearTimeout(hulkCalmTimer);
+  if (cityArt.classList.contains('hulk-angry')) {
+    cityArt.classList.remove('hulk-angry');
+    // Commit the reset so repeated taps replay the animation.
+    cityArt.getBoundingClientRect();
+  }
+  cityArt.classList.add('hulk-angry');
+  navigator.vibrate?.([95, 55, 145]);
+  hulkCalmTimer = setTimeout(() => cityArt.classList.remove('hulk-angry'), 1100);
 });
 
 const scrollProgress = document.querySelector('.scroll-progress');

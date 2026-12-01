@@ -122,6 +122,35 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   clip-path:polygon(0 77%,0 64%,5% 59%,11% 56%,14% 49%,19% 44%,22% 43%,19% 36%,20% 29%,18% 22%,20% 17%,25% 13%,27% 9%,32% 9%,35% 6%,40% 6%,43% 8%,47% 5%,51% 5%,59% 7%,65% 10%,71% 12%,73% 15%,73% 18%,77% 21%,75% 32%,75% 42%,80% 46%,86% 53%,89% 57%,95% 60%,99% 65%,100% 76%,97% 83%,91% 87%,85% 88%,86% 93%,87% 100%,58% 100%,56% 94%,51% 91%,46% 91%,40% 94%,38% 100%,10% 100%,11% 94%,15% 89%,15% 84%,8% 84%,2% 81%)
 }
 .hulk-sticker:focus-visible {outline:3px dashed var(--lime);outline-offset:-3px}
+.hulk-roar {
+  position:absolute;z-index:2;top:8%;left:50%;padding:.32em .55em;pointer-events:none;
+  transform:translateX(-50%) rotate(-9deg);visibility:hidden;
+  border:3px solid var(--ink);border-radius:7px;background:#ffdb64;color:#361f35;
+  box-shadow:4px 4px var(--ink);font:400 clamp(1.8rem,7vw,3.6rem)/1 var(--display);
+}
+.city-art.hulk-angry {animation:city-shake .47s ease-out}
+.hulk-angry .hulk-burst::before {
+  background:repeating-conic-gradient(from 4deg,#ffe16f 0deg 12deg,#ef7059 13deg 25deg);
+}
+.hulk-angry .hulk-sticker {
+  filter:drop-shadow(3px 5px var(--ink)) drop-shadow(0 0 9px #ed764c);
+  animation:hulk-rage .58s ease-out;
+}
+.hulk-angry .hulk-roar {visibility:visible;animation:roar-stamp .28s ease-out both}
+@keyframes city-shake {
+  12% {transform:translate(-5px,2px)} 24% {transform:translate(5px,-3px)}
+  37% {transform:translate(-4px,1px)} 50% {transform:translate(4px,2px)}
+  65% {transform:translate(-3px,1px)} 82% {transform:translate(2px,-1px)}
+}
+@keyframes hulk-rage {
+  18% {transform:scale(1.06,.93)}
+  43% {transform:translateY(-11px) rotate(-4deg) scale(1.12)}
+  72% {transform:rotate(2deg) scale(1.04)}
+}
+@keyframes roar-stamp {
+  from {transform:translateX(-50%) rotate(-16deg) scale(.62);opacity:.2}
+  to {transform:translateX(-50%) rotate(-9deg) scale(1);opacity:1}
+}
 .city .hulk-instruction {margin:8px 0 0;font-size:1rem;color:var(--lime)}
 .soundtrack {margin:22px auto 0;display:grid;justify-items:center;gap:12px}
 #soundtrack-status:empty {display:none}
@@ -356,8 +385,10 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   box-shadow:0 0 0 4px var(--paper),8px 10px 0 var(--purple);
 }
 .intro-ready .cover-frame,.intro-ready .cover-sticker,.intro-ready .cover-motion-toggle {visibility:hidden}
+.intro-locked .cover ~ * {display:none}
+.intro-locked .cover :is(.scroll,.cover-motion-toggle) {visibility:hidden}
 .wall-controls {
-  position:relative;z-index:1;display:grid;justify-items:center;gap:13px;
+  position:relative;z-index:1;display:grid;justify-items:center;
   padding:16px;width:min(92%,320px);text-align:center;
 }
 .wall-open {
@@ -365,10 +396,6 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   letter-spacing:.045em;padding:.35em .16em;transform:rotate(-3deg);
 }
 .wall-open svg {width:.86em;height:.86em}
-.wall-skip {
-  border:1px solid #a387c7;border-radius:999px;padding:7px 17px;color:var(--paper);
-  background:var(--night);font:700 .88rem/1.4 var(--comic-body);
-}
 .wall-breaking .wall-fragments i {animation:wall-fly 1.02s cubic-bezier(.34,.04,.7,1) both}
 @keyframes wall-fly {
   0%,13% {opacity:1;transform:none}
@@ -462,6 +489,6 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  .confetti,.city .hulk-instruction,.cover-motion-toggle {display:none}
+  .confetti,.cover-motion-toggle {display:none}
   *,*::before,*::after {animation:none!important;transition:none!important}
 }
