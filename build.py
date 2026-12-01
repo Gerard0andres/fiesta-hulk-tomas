@@ -90,6 +90,7 @@ def build(output, config, web_origin=None):
         "JS": (source / "app.js").read_text(encoding="utf-8"),
         "MUSIC": media("musica.mp3", "audio/mpeg"),
         "HULK": media("hulk-sticker.webp", "image/webp"),
+        "FAVICON": media("hulk-favicon-64.png", "image/png"),
         "COVER": media("tomas-hulk-portada.webp", "image/webp"),
         "JUMP": media("tomas-salto.webp", "image/webp"),
         "WAVE": media("tomas-saludo.webp", "image/webp"),
@@ -106,7 +107,7 @@ def build(output, config, web_origin=None):
     if origin:
         share_content = {
             **content,
-            **{key: "../" + content[key] for key in ("MUSIC", "HULK", "COVER", "JUMP", "WAVE")},
+            **{key: "../" + content[key] for key in ("MUSIC", "HULK", "FAVICON", "COVER", "JUMP", "WAVE")},
             "CSS": css.replace('url("assets/', 'url("../assets/'),
         }
         for route in ("compartir", "invitacion"):
