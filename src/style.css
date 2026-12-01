@@ -236,6 +236,12 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   filter:drop-shadow(4px 6px 0 #160d25)
 }
 .finale h2 {text-shadow:4px 6px #160d25}
+.creator-credit {
+  margin:clamp(30px,6vw,50px) auto 0;padding-top:14px;width:fit-content;max-width:100%;
+  border-top:1px solid #d7c3fb4d;color:var(--lavender);font-size:.9rem;line-height:1.5;
+}
+.creator-credit a {color:var(--paper);text-underline-offset:.18em}
+.creator-credit a:focus-visible {outline-color:var(--paper)}
 .hulk-run {
   margin:clamp(38px,8vw,76px) auto 0;border:2px solid #a378d8;border-radius:16px;
   padding:clamp(11px,2.65vw,20px);background:#221335;box-shadow:0 7px #160d25;
