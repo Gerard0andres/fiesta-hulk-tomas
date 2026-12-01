@@ -4,6 +4,8 @@ const dateFormatter = options => new Intl.DateTimeFormat('es-CL', {...options, t
 const countdownTarget = Date.parse(eventData.startsAt);
 const units = ['days', 'hours', 'minutes', 'seconds'].map(id => document.getElementById(id));
 const countNote = document.querySelector('#count-note');
+const countdownScene = document.querySelector('#cuenta');
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function updateCountdown() {
   const remaining = Math.max(0, Math.ceil((countdownTarget - Date.now()) / 1000));
@@ -11,7 +13,14 @@ function updateCountdown() {
     Math.floor(remaining / 60) % 60, remaining % 60];
   units.forEach((unit, index) => {
     const value = String(values[index]).padStart(2, '0');
-    if (unit.textContent !== value) unit.textContent = value;
+    if (unit.textContent === value) return;
+    unit.textContent = value;
+    if (countdownScene.classList.contains('is-visible') && !motionPreference.matches && unit.animate) {
+      unit.animate([
+        {transform:'translateY(5px) scale(.93)', opacity:.58},
+        {transform:'translateY(0) scale(1)', opacity:1}
+      ], {duration:250, easing:'ease-out'});
+    }
   });
   if (!remaining) countNote.textContent = Date.now() >= Date.parse(eventData.dayAfter)
     ? '¡Gracias por celebrar con nosotros!' : '¡Hoy celebramos a Tomás!';
@@ -135,6 +144,7 @@ const musicStatus = document.querySelector('#soundtrack-status');
 
 function updateMusicButton() {
   musicLabel.textContent = soundtrack.paused ? 'Reproducir música' : 'Pausar música';
+  musicButton.classList.toggle('is-playing', !soundtrack.paused);
 }
 
 function showMusicError() {
@@ -158,12 +168,50 @@ soundtrack.addEventListener('play', updateMusicButton);
 soundtrack.addEventListener('pause', updateMusicButton);
 soundtrack.addEventListener('error', showMusicError);
 
+function celebrateFarewell(container) {
+  if (motionPreference.matches) return;
+  const colors = ['#d6fa69', '#b38bf7', '#fff2cf', '#9be562'];
+  const pieces = document.createDocumentFragment();
+  for (let index = 0; index < 18; index++) {
+    const piece = document.createElement('i');
+    const angle = index * 2.4;
+    piece.style.setProperty('--x', (Math.cos(angle) * (28 + index % 9 * 3)) + 'vw');
+    piece.style.setProperty('--y', (Math.sin(angle) * 155 - 58) + 'px');
+    piece.style.setProperty('--spin', (index % 2 ? 1 : -1) * (115 + index * 19) + 'deg');
+    piece.style.setProperty('--delay', (index % 4 * 32) + 'ms');
+    piece.style.backgroundColor = colors[index % colors.length];
+    piece.addEventListener('animationend', () => piece.remove(), {once:true});
+    pieces.append(piece);
+  }
+  container.append(pieces);
+}
+
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
-    entries.filter(entry => entry.isIntersecting).forEach(({target}) => {
-      target.classList.add('was-shown');
-      observer.unobserve(target);
-    });
-  }, {threshold: .16});
-  document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
+    for (const {target, isIntersecting, intersectionRatio} of entries) {
+      target.classList.toggle('is-visible', isIntersecting);
+      const isFinale = target.classList.contains('finale');
+      if (intersectionRatio < (isFinale ? .42 : .19) || target.classList.contains('has-entered')) continue;
+      target.classList.add('has-entered');
+      if (isFinale) celebrateFarewell(target.querySelector('.confetti'));
+      if (target !== countdownScene) observer.unobserve(target);
+    }
+  }, {threshold:[.19,.42]});
+  document.querySelectorAll('.scene').forEach(section => observer.observe(section));
 }
+
+const scrollProgress = document.querySelector('.scroll-progress');
+let progressFrame = 0;
+function updateScrollProgress() {
+  const available = document.documentElement.scrollHeight - window.innerHeight;
+  const fraction = available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0;
+  scrollProgress.style.transform = 'scaleX(' + fraction + ')';
+  progressFrame = 0;
+}
+function queueScrollProgress() {
+  if (!progressFrame) progressFrame = requestAnimationFrame(updateScrollProgress);
+}
+window.addEventListener('scroll', queueScrollProgress, {passive:true});
+window.addEventListener('resize', queueScrollProgress);
+window.addEventListener('load', queueScrollProgress, {once:true});
+queueScrollProgress();

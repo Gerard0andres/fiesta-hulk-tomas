@@ -170,10 +170,88 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
   filter:drop-shadow(4px 6px 0 #160d25)
 }
 .finale h2 {text-shadow:4px 6px #160d25}
-.reveal.was-shown {animation:reveal .5s ease-out backwards}
-@keyframes reveal {
-  from {opacity:.35;transform:translateY(15px)}
+.scroll-progress {
+  position:fixed;z-index:20;inset:0 0 auto;height:4px;pointer-events:none;
+  background:linear-gradient(90deg,#7947d0,var(--lime));transform:scaleX(0);transform-origin:left;
+}
+.cover-photo {animation:cover-arrive .78s cubic-bezier(.18,.75,.3,1) backwards}
+.cover-sticker {animation:cover-stamp .62s .18s cubic-bezier(.22,.8,.24,1) backwards}
+.scroll svg {animation:scroll-cue 1.05s .85s ease-in-out 3}
+.cover .comic-rays {animation:rays-arrive 1s ease-out backwards}
+.scene.has-entered {
+  --enter-x:0px;--enter-y:25px;
+  --entry-ease:cubic-bezier(.18,.72,.25,1);
+}
+.city.has-entered,.location.has-entered,.gifts.has-entered {--enter-x:-21px;--enter-y:18px}
+.family.has-entered,.invite.has-entered,.rsvp.has-entered {--enter-x:21px;--enter-y:18px}
+.scene.has-entered .reveal > * {
+  animation:panel-arrive .64s var(--step,0ms) var(--entry-ease) backwards
+}
+.scene.has-entered .reveal > :nth-child(2) {--step:75ms}
+.scene.has-entered .reveal > :nth-child(3) {--step:145ms}
+.scene.has-entered .reveal > :nth-child(n+4) {--step:215ms}
+.city.has-entered .hulk-burst img {
+  animation:hulk-arrive .78s .16s var(--entry-ease) backwards;transform-origin:center bottom
+}
+.city.has-entered .hulk-burst::before {
+  animation:burst-arrive .69s .23s var(--entry-ease) backwards
+}
+.countdown-scene.has-entered .countdown div {
+  animation:counter-arrive .48s var(--counter-delay,135ms) var(--entry-ease) backwards
+}
+.countdown-scene.has-entered .countdown div:nth-child(2) {--counter-delay:195ms}
+.countdown-scene.has-entered .countdown div:nth-child(3) {--counter-delay:255ms}
+.countdown-scene.has-entered .countdown div:nth-child(4) {--counter-delay:315ms}
+.invite.has-entered .birthday-jump {animation:jump-arrive .80s .20s var(--entry-ease) backwards}
+.finale.has-entered .farewell-pose {animation:jump-arrive .80s .05s var(--entry-ease) backwards}
+.music-button.is-playing svg {animation:music-note .65s ease-in-out 3}
+.confetti {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i {
+  position:absolute;left:50%;top:35%;width:9px;height:13px;border-radius:2px;
+  opacity:0;animation:confetti-out 1.12s var(--delay) ease-out forwards
+}
+@keyframes cover-arrive {
+  from {opacity:.25;transform:translateY(24px) scale(.96)}
   to {opacity:1;transform:none}
+}
+@keyframes cover-stamp {
+  0% {opacity:0;transform:translateY(19px) rotate(3deg) scale(.88)}
+  68% {opacity:1;transform:translateY(-2px) rotate(-5deg) scale(1.035)}
+  100% {opacity:1;transform:rotate(-3deg)}
+}
+@keyframes rays-arrive {
+  from {opacity:.18;transform:scale(.93)}
+  to {opacity:1;transform:none}
+}
+@keyframes scroll-cue {50% {transform:translateY(6px)}}
+@keyframes panel-arrive {
+  from {opacity:0;translate:var(--enter-x) var(--enter-y)}
+  to {opacity:1;translate:0 0}
+}
+@keyframes hulk-arrive {
+  0% {opacity:0;transform:translateY(45px) scale(.88)}
+  70% {opacity:1;transform:translateY(-6px) scale(1.03)}
+  100% {opacity:1;transform:none}
+}
+@keyframes burst-arrive {
+  from {opacity:0;transform:scale(.78) rotate(-8deg)}
+  to {opacity:1;transform:none}
+}
+@keyframes counter-arrive {
+  0% {opacity:0;transform:translateY(12px) scale(.81)}
+  70% {opacity:1;transform:translateY(-3px) scale(1.04)}
+  100% {opacity:1;transform:none}
+}
+@keyframes jump-arrive {
+  0% {opacity:0;transform:translate(12px,38px) rotate(5deg) scale(.90)}
+  72% {opacity:1;transform:translateY(-6px) rotate(-2deg)}
+  100% {opacity:1;transform:none}
+}
+@keyframes music-note {50% {transform:rotate(-14deg) scale(1.08)}}
+@keyframes confetti-out {
+  0% {opacity:0;transform:scale(.25)}
+  16%,70% {opacity:1}
+  100% {opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin))}
 }
 @media(max-width:560px) {
   .cover {min-height:min(700px,88svh)}
@@ -183,5 +261,6 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
+  .confetti {display:none}
   *,*::before,*::after {animation:none!important;transition:none!important}
 }
