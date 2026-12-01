@@ -243,13 +243,23 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 .run-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}
 .run-heading h3 {margin:0;color:var(--lime);font:400 clamp(1.55rem,5vw,2.5rem)/1 var(--display);letter-spacing:.04em}
-.run-score {font-size:.94rem}
+.run-expand {
+  min-height:42px;padding:5px 10px;border:1px solid #9d7ac3;border-radius:8px;
+  background:#372050;color:var(--paper);font-size:.9rem;
+}
+.run-hud {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-bottom:8px;text-align:left}
+.run-hud p {font-size:.94rem}
+.run-level {color:var(--lavender)}
 .run-score strong {color:var(--lime);font-size:1.1em}
 .run-stage {
   position:relative;isolation:isolate;overflow:hidden;height:clamp(180px,42vw,275px);
   border:2px solid #130d24;border-radius:9px;
-  background:radial-gradient(ellipse at 35% 45%,#7546b5,#593182 55%,#382256);
+  --sky:#7546b5;--horizon:#593182;--nightfall:#382256;--asphalt:#2a203c;
+  background:radial-gradient(ellipse at 35% 45%,var(--sky),var(--horizon) 55%,var(--nightfall));
 }
+.run-stage[data-level="2"] {--sky:#287f89;--horizon:#265963;--nightfall:#183541;--asphalt:#192e36}
+.run-stage[data-level="3"] {--sky:#9e6537;--horizon:#75452b;--nightfall:#492b26;--asphalt:#342528}
+.run-stage[data-level="4"] {--sky:#8e376b;--horizon:#5c255b;--nightfall:#301a43;--asphalt:#2e1937}
 .run-buildings {
   position:absolute;inset:14% -12% 25% 0;
   background:radial-gradient(ellipse at 25% 30%,#b994ed99 1px,transparent 2px) 0 0/12px 16px,#301c4e;
@@ -257,7 +267,7 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 .run-road {
   position:absolute;inset:auto 0 0;height:26%;border-top:5px solid #ab83d8;
-  background:repeating-linear-gradient(105deg,transparent 0 28px,#efd990 29px 54px,transparent 55px 72px) 0 70%/72px 4px repeat-x,#2a203c;
+  background:repeating-linear-gradient(105deg,transparent 0 28px,#efd990 29px 54px,transparent 55px 72px) 0 70%/72px 4px repeat-x,var(--asphalt);
 }
 .run-hero {position:absolute;z-index:2;left:11%;bottom:15%;height:76%;filter:drop-shadow(3px 4px #150d21)}
 .run-hero img {height:100%;width:auto}
@@ -281,15 +291,72 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 .run-car::before {left:11%}
 .run-car::after {right:11%}
+.run-gap {
+  bottom:0;width:clamp(63px,19vw,106px);height:29%;background:#100b1c;
+  clip-path:polygon(9% 0,89% 0,79% 37%,95% 50%,85% 100%,2% 100%,15% 60%,1% 47%,17% 30%);
+  box-shadow:inset 0 6px #f0b85c;
+}
+.run-robot {
+  --armor:#71b8c7;--light:#e9ff93;
+  display:grid;place-items:center;width:clamp(66px,16vw,108px);height:37%;
+  filter:drop-shadow(3px 4px #140e23);
+}
+.run-robot::before {
+  content:"";position:absolute;inset:35% 0 0;background:var(--armor);
+  clip-path:polygon(15% 0,85% 0,100% 27%,91% 73%,74% 66%,71% 100%,50% 82%,29% 100%,26% 66%,9% 73%,0 27%);
+}
+.run-robot i {
+  position:absolute;top:5%;width:66%;height:52%;border:4px solid var(--armor);
+  border-radius:13px 13px 7px 7px;background:#22172e;
+}
+.run-robot i::after {
+  content:"";position:absolute;inset:45% 12% auto;height:25%;
+  background:linear-gradient(90deg,var(--light) 39%,transparent 39% 61%,var(--light) 61%);
+  transform:skewY(-4deg);
+}
+.run-robot b {position:absolute;top:65%;width:19%;aspect-ratio:1;border-radius:50%;background:var(--light)}
+.run-stage[data-skin="drone"] .run-robot {bottom:30%;height:27%;--armor:#8dd7c8}
+.run-stage[data-skin="shield"] .run-robot {--armor:#ff9b56;--light:#fff1b0}
+.run-stage[data-skin="boss"] .run-robot {height:47%;--armor:#df739f;--light:#ffd369}
 .run-burst {
   position:absolute;z-index:3;left:26%;top:15%;padding:.55em .75em;transform:rotate(-10deg);
   background:var(--lime);color:var(--night);clip-path:polygon(4% 15%,30% 15%,44% 0,57% 13%,84% 5%,82% 20%,100% 32%,90% 45%,100% 63%,82% 72%,84% 88%,61% 83%,44% 100%,35% 84%,11% 93%,16% 75%,0 66%,11% 52%,0 36%,15% 32%);
   font:400 clamp(1.3rem,5vw,2.75rem)/1 var(--display);white-space:nowrap;
 }
-.run-help {margin:12px 0}
-.run-button {min-width:min(100%,185px);touch-action:manipulation}
-.run-button:focus-visible {outline-color:var(--paper)}
-.run-feedback {min-height:1.4em;margin-top:8px;color:var(--lavender);font-size:.95rem}
+.run-help {margin:12px 0;color:var(--lime)}
+.run-controls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,2vw,10px)}
+.run-controls .button {
+  min-height:56px;padding:6px 2px;gap:3px;font-size:clamp(.92rem,3.8vw,1.25rem);
+  letter-spacing:.02em;touch-action:manipulation;box-shadow:2px 3px #120d21;
+}
+.run-controls .button svg {width:1em;height:1em}
+.run-controls [data-action="jump"] {background:#cbe9fc}
+.run-controls [data-action="smash"] {background:#ffda9a}
+.run-controls[data-next="jump"] [data-action="jump"],
+.run-controls[data-next="smash"] [data-action="smash"],
+.run-controls[data-next="power"] [data-action="power"] {border-color:#fff9e7;box-shadow:0 0 0 1px #fff9e7}
+.run-start {min-width:min(100%,185px);touch-action:manipulation}
+.hulk-run button:focus-visible {outline-color:var(--paper)}
+.run-feedback {min-height:2.8em;margin-top:8px;color:var(--lavender);font-size:.95rem}
+.game-expanded {overflow:hidden}
+.run-dialog {
+  position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border:0;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right))
+    max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
+  background:#181026;color:var(--paper);overscroll-behavior:contain;
+}
+.run-dialog[open] {display:flex;align-items:stretch;justify-content:center}
+.run-dialog .hulk-run {
+  display:flex;flex-direction:column;width:min(100%,540px);min-height:400px;
+  margin:0 auto;text-align:center;box-shadow:none;
+}
+.run-dialog .run-stage {flex:1 0 150px;height:auto;min-height:150px}
+.run-dialog .run-hero {height:min(69%,285px);left:9%}
+.run-dialog .run-wall {height:min(35%,110px)}
+.run-dialog .run-car {height:min(13%,48px)}
+.run-dialog .run-robot {height:min(37%,125px)}
+.run-dialog .run-stage[data-skin="drone"] .run-robot {height:min(27%,95px)}
+.run-dialog .run-stage[data-skin="boss"] .run-robot {height:min(47%,155px)}
 .run-stage.is-moving .run-road {animation:run-road .52s linear infinite}
 .run-stage.is-moving .run-hero img {animation:run-stride .34s ease-in-out infinite alternate}
 .run-stage.is-moving .run-buildings {animation:run-city 3.9s ease-in-out infinite alternate}
@@ -300,11 +367,19 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 .run-wall i:nth-child(3) {--dx:-16px;--dy:36px;--turn:-50deg}
 .run-wall i:nth-child(4) {--dx:57px;--dy:29px;--turn:42deg}
 .run-stage.is-hitting .run-car {animation:run-throw .48s ease-out both}
+.run-stage.is-hitting .run-robot {animation:run-robot-hit .56s ease-out both}
+.run-stage.is-hitting[data-action="jump"] .run-hero {animation:run-jump .57s ease-in-out}
+.run-stage.is-hitting[data-action="smash"] .run-hero {animation:run-smash .55s ease-out}
+.run-stage.is-hitting[data-action="power"] .run-hero {animation:run-power .42s ease-out}
 @keyframes run-road {to {background-position:-72px 70%}}
 @keyframes run-city {to {translate:-8% 0}}
 @keyframes run-stride {to {transform:translateY(-7px) rotate(-5deg)}}
 @keyframes run-rubble {to {transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:0}}
 @keyframes run-throw {to {transform:translate(190%,-370%) rotate(62deg);opacity:0}}
+@keyframes run-robot-hit {34% {transform:translate(30%,-18%) rotate(13deg)} 100% {opacity:0;transform:translateX(75%)}}
+@keyframes run-jump {43% {transform:translate(31%,-31%) rotate(-7deg)}}
+@keyframes run-smash {30% {transform:translateY(-17%) scale(1.06)} 60% {transform:translateY(7%) scale(1.1,.89)}}
+@keyframes run-power {35% {transform:translateX(24%) rotate(9deg);filter:drop-shadow(0 0 15px var(--lime))}}
 .scroll-progress {
   position:fixed;z-index:20;inset:0 0 auto;height:4px;pointer-events:none;
   background:linear-gradient(90deg,#7947d0,var(--lime));transform:scaleX(0);transform-origin:left;
