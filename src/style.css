@@ -1,8 +1,11 @@
 @font-face {
-  font-family:Comic;
-  src:url("@@FONT@@") format("woff");
-  font-weight:900;
-  font-display:swap;
+  font-family:Bangers;src:url("@@BANGERS@@") format("woff");font-weight:400;font-display:swap
+}
+@font-face {
+  font-family:"Comic Neue";src:url("@@COMICBODY@@") format("woff");font-weight:400;font-display:swap
+}
+@font-face {
+  font-family:"Comic Neue";src:url("@@COMICBOLD@@") format("woff");font-weight:700;font-display:swap
 }
 :root {
   --ink:#201731;
@@ -11,12 +14,13 @@
   --lavender:#d7c3fb;
   --lime:#d6fa69;
   --paper:#fff9e7;
-  --display:Comic,Impact,"Arial Black",sans-serif;
+  --display:Bangers,Impact,"Arial Black",sans-serif;
+  --comic-body:"Comic Neue","Comic Sans MS",cursive;
   --dots:radial-gradient(#341b6224 1px,transparent 1.4px) 0 0/10px 10px;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-body {margin:0;font:1rem/1.48 Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body {margin:0;font:700 1.18rem/1.4 var(--comic-body);color:var(--ink);background:var(--paper)}
 img {display:block;max-width:100%}
 a {color:inherit}
 button,input {font:inherit}
@@ -26,13 +30,14 @@ button {cursor:pointer}
 svg {width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .icons {position:absolute;width:0;height:0;overflow:hidden}
 h1,h2,p,dl,dd {margin:0}
-h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.062em;text-transform:uppercase;text-wrap:balance}
+h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em;text-transform:uppercase;text-wrap:balance}
 .spark {display:inline-block;width:28px;height:28px;background:var(--lime);clip-path:polygon(50% 0,58% 35%,97% 18%,70% 47%,96% 70%,60% 65%,50% 100%,41% 65%,3% 81%,28% 52%,4% 27%,41% 35%)}
 .scene {position:relative;border-top:3px solid var(--ink);padding:clamp(58px,8vw,110px) 20px;text-align:center;overflow:hidden}
 .wrap {position:relative;width:min(100%,700px);margin-inline:auto}
 .scene h2+p,.scene h2+div+p {margin-top:15px}
 .title-spark {width:44px;height:44px;margin-bottom:14px}
 .button,.music-button {
+  font-family:var(--display);letter-spacing:.055em;font-size:1.3rem;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:49px;padding:9px 18px;border:2px solid var(--ink);border-radius:7px;
   box-shadow:4px 5px 0 var(--ink);background:var(--lime);color:var(--ink);
@@ -54,7 +59,7 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
   background:repeating-conic-gradient(from 9deg at 50% 58%,#fffbdc 0deg 12deg,transparent 13deg 35deg);
   mask-image:radial-gradient(ellipse at 50% 59%,transparent 0,#0009 25%,transparent 71%);
 }
-.cover-content {width:min(100%,770px);margin:auto;display:grid;justify-items:center}
+.cover-content {width:min(100%,1010px);margin:auto;display:grid;justify-items:center}
 .cover-photo {
   width:min(100%, 480px, 51svh);height:auto;display:block;
   border:3px solid var(--ink);border-radius:16px;
@@ -62,10 +67,10 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
 }
 .cover-sticker {
   position:relative;z-index:4;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
-  gap:0 .24em;width:fit-content;margin:20px auto 10px;padding:.33em .54em .39em;
+  gap:0 .16em;width:min(100%,960px);margin:22px auto 13px;padding:.15em .20em .18em;
   border:3px solid var(--ink);border-radius:10px;background:var(--purple);box-shadow:5px 6px 0 var(--ink);
-  color:var(--paper);font:900 clamp(1.28rem,4.2vw,2.75rem)/1 var(--display);
-  letter-spacing:-.046em;text-transform:uppercase;transform:rotate(-3deg);
+  color:var(--paper);font:400 clamp(2rem,7vw,5.55rem)/1 var(--display);
+  letter-spacing:.018em;text-transform:uppercase;transform:rotate(-3deg);
 }
 .cover-sticker span,.cover-sticker svg {color:var(--lime)}
 .cover-sticker svg {width:.85em;height:.85em}
@@ -78,14 +83,22 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
 .skyline {position:absolute;inset:auto 0 0;height:100%;clip-path:polygon(0 100%,0 53%,6% 53%,6% 31%,17% 31%,17% 44%,24% 44%,24% 22%,31% 22%,31% 13%,35% 13%,35% 22%,39% 22%,39% 61%,45% 61%,45% 46%,56% 46%,56% 30%,64% 30%,64% 49%,69% 49%,69% 7%,73% 7%,73% 17%,79% 17%,79% 33%,85% 33%,85% 43%,91% 43%,91% 24%,100% 24%,100% 100%)}
 .distant {background:#a17bdf;transform:scaleX(-1);height:94%;opacity:.68}
 .near {height:79%;background:radial-gradient(#d8b794 1.3px,transparent 1.8px) 0 0/14px 17px,#251840}
-.hulk-burst {position:relative;isolation:isolate;width:clamp(234px,58vw,448px)}
+.hulk-burst {position:relative;isolation:isolate;width:clamp(185px,48vw,345px)}
 .hulk-burst::before {
   content:"";position:absolute;z-index:-1;inset:-8% -11% 0;
   background:repeating-conic-gradient(from 4deg,#f9fbdc 0deg 12deg,#d9f88d 13deg 25deg);
   clip-path:polygon(0 100%,1% 69%,12% 54%,4% 37%,23% 30%,18% 10%,40% 15%,49% 0,61% 14%,82% 8%,82% 27%,97% 35%,89% 50%,100% 71%,100% 100%);
 }
-.hulk-burst img {height:auto;width:100%;filter:drop-shadow(3px 4px 0 var(--ink))}
-.city .art-credit {font-size:.75rem;color:#eadbff;margin-top:18px}
+.hulk-sticker {
+  display:block;width:100%;border:0;background:none;padding:0;
+  filter:drop-shadow(3px 5px 0 var(--ink));transform-origin:center bottom
+}
+.hulk-sticker img {
+  height:auto;width:100%;
+  clip-path:polygon(0 77%,0 64%,5% 59%,11% 56%,14% 49%,19% 44%,22% 43%,19% 36%,20% 29%,18% 22%,20% 17%,25% 13%,27% 9%,32% 9%,35% 6%,40% 6%,43% 8%,47% 5%,51% 5%,59% 7%,65% 10%,71% 12%,73% 15%,73% 18%,77% 21%,75% 32%,75% 42%,80% 46%,86% 53%,89% 57%,95% 60%,99% 65%,100% 76%,97% 83%,91% 87%,85% 88%,86% 93%,87% 100%,58% 100%,56% 94%,51% 91%,46% 91%,40% 94%,38% 100%,10% 100%,11% 94%,15% 89%,15% 84%,8% 84%,2% 81%)
+}
+.hulk-sticker:focus-visible {outline:3px dashed var(--lime);outline-offset:-3px}
+.city .hulk-instruction {margin:8px 0 0;font-size:1rem;color:var(--lime)}
 .soundtrack {margin:22px auto 0;display:grid;justify-items:center;gap:12px}
 #soundtrack-status:empty {display:none}
 .countdown-scene {background:var(--dots),var(--lavender)}
@@ -93,10 +106,10 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
 .countdown {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,2vw,18px);margin:30px auto 0;max-width:565px}
 .countdown div {display:grid;align-content:center;justify-items:center;min-width:0;min-height:69px;aspect-ratio:1.08;border:2px solid var(--ink);box-shadow:3px 4px 0 var(--ink);border-radius:50%;background:var(--paper)}
 .countdown div:nth-child(even) {background:var(--lime)}
-.countdown strong {font:900 clamp(1.45rem,6.4vw,3.9rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.countdown strong {font:400 clamp(1.55rem,7vw,4.1rem)/1 var(--display);font-variant-numeric:tabular-nums}
 .countdown small {font-size:clamp(.63rem,2.5vw,.9rem);font-weight:bold}
 .family {background:var(--lime)}
-.family-intro {font:800 clamp(1.45rem,4.3vw,2.3rem)/1.24 Arial,sans-serif}
+.family-intro {font:700 clamp(1.5rem,4.6vw,2.4rem)/1.2 var(--comic-body)}
 .name-sticker {display:inline-block;margin:24px 5px 0;padding:16px 20px;color:var(--paper);border:3px solid var(--ink);border-radius:9px;background:var(--purple);box-shadow:5px 6px 0 var(--ink);transform:rotate(-3deg);font-size:clamp(1.7rem,6.2vw,4.2rem)}
 .name-sticker span {color:var(--lime)}
 .invite {background:var(--dots),#f0e2fb}
@@ -174,27 +187,27 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
   position:fixed;z-index:20;inset:0 0 auto;height:4px;pointer-events:none;
   background:linear-gradient(90deg,#7947d0,var(--lime));transform:scaleX(0);transform-origin:left;
 }
-.cover-photo {animation:cover-arrive .78s cubic-bezier(.18,.75,.3,1) backwards}
+.cover-photo {animation:cover-arrive .95s cubic-bezier(.18,.75,.3,1) backwards}
 .cover-sticker {animation:cover-stamp .62s .18s cubic-bezier(.22,.8,.24,1) backwards}
 .scroll svg {animation:scroll-cue 1.05s .85s ease-in-out 3}
 .cover .comic-rays {animation:rays-arrive 1s ease-out backwards}
 .scene.has-entered {
-  --enter-x:0px;--enter-y:25px;
+  --enter-x:0px;--enter-y:43px;
   --entry-ease:cubic-bezier(.18,.72,.25,1);
 }
-.city.has-entered,.location.has-entered,.gifts.has-entered {--enter-x:-21px;--enter-y:18px}
-.family.has-entered,.invite.has-entered,.rsvp.has-entered {--enter-x:21px;--enter-y:18px}
+.city.has-entered,.location.has-entered,.gifts.has-entered {--enter-x:-38px;--enter-y:25px}
+.family.has-entered,.invite.has-entered,.rsvp.has-entered {--enter-x:38px;--enter-y:25px}
 .scene.has-entered .reveal > * {
-  animation:panel-arrive .64s var(--step,0ms) var(--entry-ease) backwards
+  animation:panel-arrive .79s var(--step,0ms) var(--entry-ease) backwards
 }
 .scene.has-entered .reveal > :nth-child(2) {--step:75ms}
 .scene.has-entered .reveal > :nth-child(3) {--step:145ms}
 .scene.has-entered .reveal > :nth-child(n+4) {--step:215ms}
 .city.has-entered .hulk-burst img {
-  animation:hulk-arrive .78s .16s var(--entry-ease) backwards;transform-origin:center bottom
+  animation:hulk-arrive .88s .16s var(--entry-ease) backwards, hulk-bob 1.75s 1.12s ease-in-out 3;transform-origin:center bottom
 }
 .city.has-entered .hulk-burst::before {
-  animation:burst-arrive .69s .23s var(--entry-ease) backwards
+  animation:burst-arrive .72s .23s var(--entry-ease) backwards, burst-pulse 1.75s 1.12s ease-in-out 3
 }
 .countdown-scene.has-entered .countdown div {
   animation:counter-arrive .48s var(--counter-delay,135ms) var(--entry-ease) backwards
@@ -233,6 +246,11 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
   70% {opacity:1;transform:translateY(-6px) scale(1.03)}
   100% {opacity:1;transform:none}
 }
+@keyframes hulk-bob {
+  45% {transform:translateY(-10px) rotate(-2deg) scale(1.025)}
+  70% {transform:translateY(-4px) rotate(1deg)}
+}
+@keyframes burst-pulse {50% {transform:rotate(-4deg) scale(1.085)}}
 @keyframes burst-arrive {
   from {opacity:0;transform:scale(.78) rotate(-8deg)}
   to {opacity:1;transform:none}
@@ -256,11 +274,11 @@ h1,h2 {font:900 clamp(2.25rem,7vw,5.55rem)/.97 var(--display);letter-spacing:-.0
 @media(max-width:560px) {
   .cover {min-height:min(700px,88svh)}
   .cover-photo {width:min(100%, 57svh)}
-  .cover-sticker {margin-top:18px}
+  .cover-sticker {margin-top:18px;font-size:clamp(2.15rem,9.8vw,3.65rem)}
   .gift-list {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
-  .confetti {display:none}
+  .confetti,.city .hulk-instruction {display:none}
   *,*::before,*::after {animation:none!important;transition:none!important}
 }

@@ -36,10 +36,15 @@
     <div class="wrap reveal">
       <h2 id="preparate-title">¡Prepárate para<br>la fiesta de Hulk!</h2>
       <p>Un día lleno de juegos, risas y superpoderes.</p>
-      <div class="city-art" aria-hidden="true">
-        <div class="skyline distant"></div><div class="skyline near"></div>
-        <div class="hulk-burst"><img src="@@HULK@@" alt="" width="3000" height="2280" decoding="async"></div>
+      <div class="city-art">
+        <div class="skyline distant" aria-hidden="true"></div><div class="skyline near" aria-hidden="true"></div>
+        <div class="hulk-burst">
+          <button class="hulk-sticker" type="button" aria-label="Haz saltar a Hulk">
+            <img src="@@HULK@@" alt="" width="492" height="518" decoding="async">
+          </button>
+        </div>
       </div>
+      <p class="hulk-instruction">Toca a Hulk para hacerlo saltar</p>
       <div class="soundtrack">
         <audio id="soundtrack-audio" src="@@MUSIC@@" preload="none" loop></audio>
         <button class="music-button" id="soundtrack-toggle" type="button" aria-controls="soundtrack-audio">
@@ -47,7 +52,6 @@
         </button>
         <p id="soundtrack-status" role="status"></p>
       </div>
-      <p class="art-credit">Hulk de la ciudad por <a href="https://pngimg.com/image/63442" target="_blank" rel="noopener noreferrer">PNGimg</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></p>
     </div>
   </section>
 

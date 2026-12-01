@@ -77,13 +77,19 @@ def build(output, config, web_origin=None):
         media("tomas-whatsapp-cuadrada.jpg", "image/jpeg")
     source = ROOT / "src"
     css = (source / "style.css").read_text(encoding="utf-8")
-    css = css.replace("@@FONT@@", media("comic.woff", "font/woff"))
+    fonts = {
+        "BANGERS": "Bangers-Regular.woff",
+        "COMICBODY": "ComicNeue-Regular.woff",
+        "COMICBOLD": "ComicNeue-Bold.woff",
+    }
+    for key, filename in fonts.items():
+        css = css.replace(f"@@{key}@@", media(filename, "font/woff"))
     html = (source / "index.html").read_text(encoding="utf-8")
     content = {
         "CSS": css,
         "JS": (source / "app.js").read_text(encoding="utf-8"),
         "MUSIC": media("musica.mp3", "audio/mpeg"),
-        "HULK": media("hulk-ciudad.webp", "image/webp"),
+        "HULK": media("hulk-sticker.webp", "image/webp"),
         "COVER": media("tomas-hulk-portada.webp", "image/webp"),
         "JUMP": media("tomas-salto.webp", "image/webp"),
         "WAVE": media("tomas-saludo.webp", "image/webp"),
@@ -101,7 +107,7 @@ def build(output, config, web_origin=None):
         share_content = {
             **content,
             **{key: "../" + content[key] for key in ("MUSIC", "HULK", "COVER", "JUMP", "WAVE")},
-            "CSS": css.replace('url("assets/comic.woff")', 'url("../assets/comic.woff")'),
+            "CSS": css.replace('url("assets/', 'url("../assets/'),
         }
         for route in ("compartir", "invitacion"):
             share_content["PREVIEW"] = share_metadata(f"{origin}/{route}/", origin)

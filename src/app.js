@@ -172,7 +172,7 @@ function celebrateFarewell(container) {
   if (motionPreference.matches) return;
   const colors = ['#d6fa69', '#b38bf7', '#fff2cf', '#9be562'];
   const pieces = document.createDocumentFragment();
-  for (let index = 0; index < 18; index++) {
+  for (let index = 0; index < 24; index++) {
     const piece = document.createElement('i');
     const angle = index * 2.4;
     piece.style.setProperty('--x', (Math.cos(angle) * (28 + index % 9 * 3)) + 'vw');
@@ -199,6 +199,20 @@ if ('IntersectionObserver' in window) {
   }, {threshold:[.19,.42]});
   document.querySelectorAll('.scene').forEach(section => observer.observe(section));
 }
+
+const hulkSticker = document.querySelector('.hulk-sticker');
+let hulkJump;
+hulkSticker.addEventListener('click', () => {
+  if (motionPreference.matches || !hulkSticker.animate) return;
+  hulkJump?.cancel();
+  hulkJump = hulkSticker.animate([
+    {transform:'translateY(0) scale(1)', offset:0},
+    {transform:'translateY(1px) scale(1.08,.94)', offset:.18},
+    {transform:'translateY(-30px) rotate(-5deg) scale(1.04)', offset:.48},
+    {transform:'translateY(-11px) rotate(3deg)', offset:.72},
+    {transform:'translateY(0) scale(1)', offset:1}
+  ], {duration:660, easing:'ease-in-out'});
+});
 
 const scrollProgress = document.querySelector('.scroll-progress');
 let progressFrame = 0;
