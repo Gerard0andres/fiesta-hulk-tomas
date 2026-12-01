@@ -128,7 +128,7 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   border:3px solid var(--ink);border-radius:7px;background:#ffdb64;color:#361f35;
   box-shadow:4px 4px var(--ink);font:400 clamp(1.8rem,7vw,3.6rem)/1 var(--display);
 }
-.city-art.hulk-angry {animation:city-shake .47s ease-out}
+.city .city-art.hulk-angry {animation:city-shake .47s ease-out}
 .hulk-angry .hulk-burst::before {
   background:repeating-conic-gradient(from 4deg,#ffe16f 0deg 12deg,#ef7059 13deg 25deg);
 }
@@ -319,7 +319,7 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 .city.has-entered,.location.has-entered,.gifts.has-entered {--enter-x:-38px;--enter-y:25px}
 .family.has-entered,.invite.has-entered,.rsvp.has-entered {--enter-x:38px;--enter-y:25px}
-.scene.has-entered .reveal > * {
+.scene.has-entered .reveal > :not(.hulk-angry) {
   animation:panel-arrive .79s var(--step,0ms) var(--entry-ease) backwards
 }
 .scene.has-entered .reveal > :nth-child(2) {--step:75ms}
