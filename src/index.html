@@ -35,6 +35,15 @@
         <div class="cover-frame">
           <img class="cover-photo" src="@@COVER@@" alt="Tomás Ignacio sonriendo, vestido de Hulk y levantando los puños" width="1280" height="1920">
         </div>
+        <div class="wall-intro" hidden>
+          <div class="wall-fragments" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="wall-controls">
+            <button type="button" class="button wall-open"><svg aria-hidden="true"><use href="#bolt"/></svg> Abrir invitación</button>
+            <button type="button" class="wall-skip">Saltar intro</button>
+          </div>
+        </div>
       </div>
       <div class="cover-sticker">
         <svg aria-hidden="true"><use href="#bolt"/></svg>
@@ -177,6 +186,23 @@
     <div class="wrap reveal">
       <img class="farewell-pose" loading="lazy" width="720" height="1511" src="@@WAVE@@" alt="Tomás sonríe y saluda con su guante de Hulk" decoding="async">
       <h2 id="final-title">¡Te esperamos!</h2>
+      <section class="hulk-run" aria-labelledby="run-title" hidden>
+        <div class="run-heading">
+          <h3 id="run-title">¡Tomás al rescate!</h3>
+          <p class="run-score">Superados <strong>0 / 4</strong></p>
+        </div>
+        <div class="run-stage" aria-hidden="true">
+          <div class="run-buildings"></div>
+          <div class="run-road"></div>
+          <div class="run-hero"><img width="826" height="1477" alt="" loading="lazy" decoding="async"></div>
+          <div class="run-obstacle run-wall"><i></i><i></i><i></i><i></i></div>
+          <div class="run-obstacle run-car"><i></i></div>
+          <span class="run-burst" hidden></span>
+        </div>
+        <p class="run-help">Toca el botón para romper muros y lanzar autos de juguete.</p>
+        <button class="button run-button" type="button" aria-describedby="run-help-live"><svg aria-hidden="true"><use href="#bolt"/></svg><span>Jugar</span></button>
+        <p class="run-feedback" id="run-help-live" role="status"></p>
+      </section>
     </div>
   </footer>
 </main>

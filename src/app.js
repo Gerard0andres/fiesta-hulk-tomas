@@ -231,6 +231,71 @@ if ('IntersectionObserver' in window) {
   }).observe(cover);
 }
 
+const wallIntro = cover.querySelector('.wall-intro');
+const wallControls = wallIntro.querySelector('.wall-controls');
+
+function playWallImpact() {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  try {
+    const context = new AudioEngine();
+    const duration = .41;
+    const buffer = context.createBuffer(1, Math.floor(duration * context.sampleRate), context.sampleRate);
+    const samples = buffer.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / context.sampleRate;
+      const hit = Math.sin(2 * Math.PI * (84 * t - 55 * t * t));
+      samples[i] = ((Math.random() * 2 - 1) * .25 + hit * .56) * Math.exp(-t * 13);
+    }
+    const effect = context.createBufferSource();
+    effect.buffer = buffer;
+    effect.connect(context.destination);
+    effect.onended = () => context.close();
+    context.resume().then(() => effect.start(context.currentTime + .22)).catch(() => context.close());
+  } catch {
+    // The visual transition still runs if sound is unavailable.
+  }
+}
+
+function sayCoverGreeting() {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  const greeting = new SpeechSynthesisUtterance('¡Atención, superhéroes!');
+  const voices = window.speechSynthesis.getVoices();
+  const voice = voices.find(item => item.lang.toLowerCase() === 'es-cl') ||
+    voices.find(item => item.lang.toLowerCase().startsWith('es'));
+  if (voice) greeting.voice = voice;
+  greeting.lang = voice?.lang || 'es-CL';
+  greeting.rate = .93;
+  window.speechSynthesis.speak(greeting);
+}
+
+function closeWallIntro() {
+  cover.classList.remove('intro-ready', 'wall-breaking');
+  wallIntro.hidden = true;
+  if (document.activeElement === document.body) {
+    cover.querySelector('.scroll').focus({preventScroll:true});
+  }
+}
+
+if (!location.hash || location.hash === '#inicio') {
+  wallIntro.hidden = false;
+  cover.classList.add('intro-ready');
+  wallIntro.querySelector('.wall-skip').addEventListener('click', closeWallIntro);
+  wallIntro.querySelector('.wall-open').addEventListener('click', () => {
+    if (motionPreference.matches) {
+      closeWallIntro();
+      sayCoverGreeting();
+      return;
+    }
+    wallControls.hidden = true;
+    cover.classList.remove('intro-ready');
+    cover.classList.add('wall-breaking');
+    playWallImpact();
+    sayCoverGreeting();
+    setTimeout(closeWallIntro, 1210);
+  }, {once:true});
+}
+
 const hulkSticker = document.querySelector('.hulk-sticker');
 let hulkJump;
 hulkSticker.addEventListener('click', () => {
@@ -260,3 +325,138 @@ window.addEventListener('scroll', queueScrollProgress, {passive:true});
 window.addEventListener('resize', queueScrollProgress);
 window.addEventListener('load', queueScrollProgress, {once:true});
 queueScrollProgress();
+
+function setupHulkRun() {
+  const game = document.querySelector('.hulk-run');
+  const stage = game.querySelector('.run-stage');
+  const wall = stage.querySelector('.run-wall');
+  const car = stage.querySelector('.run-car');
+  const burst = stage.querySelector('.run-burst');
+  const score = game.querySelector('.run-score strong');
+  const feedback = game.querySelector('.run-feedback');
+  const button = game.querySelector('.run-button');
+  const label = button.querySelector('span');
+  const goal = 4;
+  let hits = 0;
+  let phase = 'idle';
+  let x = 92;
+  let visible = !('IntersectionObserver' in window);
+  let previousTime;
+  let hitTime = 0;
+  let frame = 0;
+
+  function showObstacle() {
+    stage.style.setProperty('--obstacle-x', x + '%');
+    wall.hidden = hits % 2 !== 0;
+    car.hidden = !wall.hidden;
+  }
+
+  function finishImpact() {
+    burst.hidden = true;
+    stage.classList.remove('is-hitting');
+    if (hits === goal) {
+      phase = 'finished';
+      stage.classList.remove('is-moving');
+      wall.hidden = car.hidden = true;
+      feedback.textContent = '¡Misión cumplida! Superaste los cuatro obstáculos.';
+      label.textContent = 'Volver a jugar';
+      return;
+    }
+    phase = 'running';
+    x = motionPreference.matches ? 70 : 103;
+    showObstacle();
+  }
+
+  function hitObstacle() {
+    phase = 'hitting';
+    hitTime = 0;
+    hits++;
+    score.textContent = hits + ' / ' + goal;
+    stage.classList.remove('is-charged');
+    stage.classList.add('is-hitting');
+    burst.textContent = car.hidden ? '¡CRASH!' : '¡ZAS!';
+    burst.hidden = false;
+    const obstacle = car.hidden ? '¡Muro roto!' : '¡Auto lanzado!';
+    feedback.textContent = obstacle + ' ' + hits + ' de ' + goal + ' obstáculos superados.';
+    if (motionPreference.matches) finishImpact();
+  }
+
+  function step(now) {
+    frame = 0;
+    const elapsed = Math.min(50, now - (previousTime ?? now)) / 1000;
+    previousTime = now;
+    if (phase === 'hitting') {
+      hitTime += elapsed;
+      if (hitTime >= .52) finishImpact();
+    } else {
+      const contact = stage.clientWidth < 440 ? 39 : 33;
+      const charged = phase === 'charged';
+      x -= elapsed * (charged ? 150 : 29);
+      if (charged && x <= contact) {
+        x = contact;
+        hitObstacle();
+      } else if (x < -30) {
+        x = 103;
+      }
+      stage.style.setProperty('--obstacle-x', x + '%');
+    }
+    updateAnimation();
+  }
+
+  function updateAnimation() {
+    const playing = !['idle', 'finished'].includes(phase);
+    const moving = playing && visible && !document.hidden && !motionPreference.matches;
+    stage.classList.toggle('is-moving', moving);
+    if (moving && !frame) frame = requestAnimationFrame(step);
+    if (!moving) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      previousTime = undefined;
+    }
+  }
+
+  button.addEventListener('click', () => {
+    if (phase === 'idle' || phase === 'finished') {
+      hits = 0;
+      x = motionPreference.matches ? 70 : 92;
+      phase = 'running';
+      score.textContent = '0 / ' + goal;
+      feedback.textContent = '¡Tomás está listo! Activa su poder.';
+      label.textContent = '¡Poder Hulk!';
+      showObstacle();
+    } else if (phase === 'running') {
+      if (motionPreference.matches) {
+        hitObstacle();
+      } else {
+        phase = 'charged';
+        if (x < 30) x = 80;
+        stage.classList.add('is-charged');
+      }
+    }
+    updateAnimation();
+  });
+
+  stage.querySelector('img').src = document.querySelector('.birthday-jump').getAttribute('src');
+  showObstacle();
+  game.hidden = false;
+  document.addEventListener('visibilitychange', updateAnimation);
+  motionPreference.addEventListener('change', () => {
+    if (motionPreference.matches) {
+      if (phase === 'hitting') finishImpact();
+      if (phase === 'charged') hitObstacle();
+      if (phase === 'running') {
+        x = 70;
+        showObstacle();
+      }
+    }
+    updateAnimation();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateAnimation();
+    }).observe(stage);
+  }
+}
+
+setupHulkRun();

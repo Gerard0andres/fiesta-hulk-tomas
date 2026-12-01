@@ -207,6 +207,75 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   filter:drop-shadow(4px 6px 0 #160d25)
 }
 .finale h2 {text-shadow:4px 6px #160d25}
+.hulk-run {
+  margin:clamp(38px,8vw,76px) auto 0;border:2px solid #a378d8;border-radius:16px;
+  padding:clamp(11px,2.65vw,20px);background:#221335;box-shadow:0 7px #160d25;
+  color:var(--paper);
+}
+.run-heading {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}
+.run-heading h3 {margin:0;color:var(--lime);font:400 clamp(1.55rem,5vw,2.5rem)/1 var(--display);letter-spacing:.04em}
+.run-score {font-size:.94rem}
+.run-score strong {color:var(--lime);font-size:1.1em}
+.run-stage {
+  position:relative;isolation:isolate;overflow:hidden;height:clamp(180px,42vw,275px);
+  border:2px solid #130d24;border-radius:9px;
+  background:radial-gradient(ellipse at 35% 45%,#7546b5,#593182 55%,#382256);
+}
+.run-buildings {
+  position:absolute;inset:14% -12% 25% 0;
+  background:radial-gradient(ellipse at 25% 30%,#b994ed99 1px,transparent 2px) 0 0/12px 16px,#301c4e;
+  clip-path:polygon(0 34%,10% 34%,10% 62%,16% 62%,16% 25%,21% 25%,21% 11%,24% 11%,24% 25%,31% 25%,31% 56%,35% 56%,35% 42%,47% 42%,47% 73%,51% 73%,51% 29%,59% 29%,59% 59%,64% 59%,64% 48%,70% 48%,70% 21%,77% 21%,77% 62%,83% 62%,83% 32%,90% 32%,90% 45%,100% 45%,100% 100%,0 100%);
+}
+.run-road {
+  position:absolute;inset:auto 0 0;height:26%;border-top:5px solid #ab83d8;
+  background:repeating-linear-gradient(105deg,transparent 0 28px,#efd990 29px 54px,transparent 55px 72px) 0 70%/72px 4px repeat-x,#2a203c;
+}
+.run-hero {position:absolute;z-index:2;left:11%;bottom:15%;height:76%;filter:drop-shadow(3px 4px #150d21)}
+.run-hero img {height:100%;width:auto}
+.run-obstacle {position:absolute;z-index:1;left:var(--obstacle-x,78%);bottom:17%}
+.run-wall {display:grid;grid-template-columns:1fr 1fr;gap:2px;width:clamp(35px,9vw,68px);height:42%}
+.run-wall i {
+  border:2px solid #382940;border-radius:3px;
+  background:repeating-linear-gradient(0deg,#74638c 0 18%,#55486b 19% 23%,#9b88b2 24% 27%);
+}
+.run-car {
+  width:clamp(55px,13vw,98px);height:14%;border:2px solid #160e25;border-radius:27% 31% 15% 16%;
+  background:#ffcf56;box-shadow:inset 0 -5px #ed7d4a;
+}
+.run-car i {
+  position:absolute;inset:-75% 22% 80% 14%;border:4px solid #ffcf56;border-radius:45% 49% 0 0;
+  background:linear-gradient(108deg,#b9f8ff 48%,#cf765f 49% 57%,#b9f8ff 59%);
+}
+.run-car::before,.run-car::after {
+  content:"";position:absolute;bottom:-35%;width:20%;aspect-ratio:1;border-radius:50%;
+  background:#9b89a8;border:4px solid #191326;
+}
+.run-car::before {left:11%}
+.run-car::after {right:11%}
+.run-burst {
+  position:absolute;z-index:3;left:26%;top:15%;padding:.55em .75em;transform:rotate(-10deg);
+  background:var(--lime);color:var(--night);clip-path:polygon(4% 15%,30% 15%,44% 0,57% 13%,84% 5%,82% 20%,100% 32%,90% 45%,100% 63%,82% 72%,84% 88%,61% 83%,44% 100%,35% 84%,11% 93%,16% 75%,0 66%,11% 52%,0 36%,15% 32%);
+  font:400 clamp(1.3rem,5vw,2.75rem)/1 var(--display);white-space:nowrap;
+}
+.run-help {margin:12px 0}
+.run-button {min-width:min(100%,185px);touch-action:manipulation}
+.run-button:focus-visible {outline-color:var(--paper)}
+.run-feedback {min-height:1.4em;margin-top:8px;color:var(--lavender);font-size:.95rem}
+.run-stage.is-moving .run-road {animation:run-road .52s linear infinite}
+.run-stage.is-moving .run-hero img {animation:run-stride .34s ease-in-out infinite alternate}
+.run-stage.is-moving .run-buildings {animation:run-city 3.9s ease-in-out infinite alternate}
+.run-stage.is-charged .run-hero {transform:translateX(14%) rotate(7deg);filter:drop-shadow(0 0 8px var(--lime))}
+.run-stage.is-hitting .run-wall i {animation:run-rubble .48s ease-out both}
+.run-wall i:nth-child(1) {--dx:-34px;--dy:-52px;--turn:-39deg}
+.run-wall i:nth-child(2) {--dx:64px;--dy:-63px;--turn:58deg}
+.run-wall i:nth-child(3) {--dx:-16px;--dy:36px;--turn:-50deg}
+.run-wall i:nth-child(4) {--dx:57px;--dy:29px;--turn:42deg}
+.run-stage.is-hitting .run-car {animation:run-throw .48s ease-out both}
+@keyframes run-road {to {background-position:-72px 70%}}
+@keyframes run-city {to {translate:-8% 0}}
+@keyframes run-stride {to {transform:translateY(-7px) rotate(-5deg)}}
+@keyframes run-rubble {to {transform:translate(var(--dx),var(--dy)) rotate(var(--turn));opacity:0}}
+@keyframes run-throw {to {transform:translate(190%,-370%) rotate(62deg);opacity:0}}
 .scroll-progress {
   position:fixed;z-index:20;inset:0 0 auto;height:4px;pointer-events:none;
   background:linear-gradient(90deg,#7947d0,var(--lime));transform:scaleX(0);transform-origin:left;
@@ -247,7 +316,75 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
   position:absolute;left:50%;top:35%;width:9px;height:13px;border-radius:2px;
   opacity:0;animation:confetti-out 1.12s var(--delay) ease-out forwards
 }
+.wall-intro {
+  position:absolute;z-index:5;inset:0;display:grid;place-items:center;isolation:isolate;
+}
+.wall-fragments {position:absolute;inset:0;isolation:isolate}
+.wall-fragments i {
+  position:absolute;inset:0;
+  background:
+    radial-gradient(#ddd2ef50 1px,transparent 1.4px) 0 0/9px 9px,
+    repeating-linear-gradient(0deg,transparent 0 39px,#201731 39px 43px),
+    repeating-linear-gradient(90deg,#57446e 0 53px,#3c2c50 53px 56px,#66557d 56px 109px,#3c2c50 109px 113px);
+}
+.wall-fragments i:nth-child(1) {
+  clip-path:polygon(0 0,46% 0,44% 18%,51% 24%,43% 39%,49% 49%,29% 41%,15% 43%,0 29%);
+  --wall-x:-112%;--wall-y:-55%;--wall-spin:-37deg;
+}
+.wall-fragments i:nth-child(2) {
+  clip-path:polygon(46% 0,100% 0,100% 24%,77% 31%,71% 42%,49% 49%,43% 39%,51% 24%,44% 18%);
+  --wall-x:117%;--wall-y:-65%;--wall-spin:39deg;
+}
+.wall-fragments i:nth-child(3) {
+  clip-path:polygon(0 29%,15% 43%,29% 41%,49% 49%,37% 57%,33% 67%,15% 69%,0 77%);
+  --wall-x:-132%;--wall-y:6%;--wall-spin:-28deg;
+}
+.wall-fragments i:nth-child(4) {
+  clip-path:polygon(100% 24%,100% 73%,79% 71%,73% 62%,59% 62%,49% 49%,71% 42%,77% 31%);
+  --wall-x:133%;--wall-y:5%;--wall-spin:29deg;
+}
+.wall-fragments i:nth-child(5) {
+  clip-path:polygon(0 77%,15% 69%,33% 67%,37% 57%,49% 49%,59% 62%,53% 73%,56% 91%,52% 100%,0 100%);
+  --wall-x:-98%;--wall-y:51%;--wall-spin:29deg;
+}
+.wall-fragments i:nth-child(6) {
+  clip-path:polygon(49% 49%,59% 62%,73% 62%,79% 71%,100% 73%,100% 100%,52% 100%,56% 91%,53% 73%,59% 62%);
+  --wall-x:98%;--wall-y:62%;--wall-spin:-32deg;
+}
+.intro-ready .wall-fragments {
+  border:3px solid var(--ink);border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 4px var(--paper),8px 10px 0 var(--purple);
+}
+.intro-ready .cover-frame,.intro-ready .cover-sticker,.intro-ready .cover-motion-toggle {visibility:hidden}
+.wall-controls {
+  position:relative;z-index:1;display:grid;justify-items:center;gap:13px;
+  padding:16px;width:min(92%,320px);text-align:center;
+}
+.wall-open {
+  width:100%;font:400 clamp(1.6rem,7vw,2.35rem)/1.1 var(--display);
+  letter-spacing:.045em;padding:.35em .16em;transform:rotate(-3deg);
+}
+.wall-open svg {width:.86em;height:.86em}
+.wall-skip {
+  border:1px solid #a387c7;border-radius:999px;padding:7px 17px;color:var(--paper);
+  background:var(--night);font:700 .88rem/1.4 var(--comic-body);
+}
+.wall-breaking .wall-fragments i {animation:wall-fly 1.02s cubic-bezier(.34,.04,.7,1) both}
+@keyframes wall-fly {
+  0%,13% {opacity:1;transform:none}
+  24% {opacity:1;transform:translate(calc(var(--wall-x) * .045),calc(var(--wall-y) * .045))}
+  40% {opacity:1}
+  100% {opacity:0;transform:translate(var(--wall-x),var(--wall-y)) rotate(var(--wall-spin))}
+}
+@keyframes wall-hero {
+  0%,18% {opacity:0;transform:translateY(28px) scale(.72)}
+  64% {opacity:1;transform:translateY(-12px) scale(1.045)}
+  83% {opacity:1;transform:translateY(3px) scale(.995)}
+  100% {opacity:1;transform:none}
+}
 .cover.has-motion .cover-frame {animation:hero-float 3.7s ease-in-out infinite}
+.cover.has-motion.wall-breaking .cover-frame {animation:wall-hero .91s .1s ease-out both}
+.cover.wall-breaking .cover-sticker {animation:cover-stamp .66s .53s ease-out both}
 .cover.has-motion .cover-energy::before {animation:energy-spin 23s linear infinite}
 .cover.has-motion .energy-spark {animation:spark-shine 3.8s var(--spark-delay) ease-in-out infinite}
 .cover.has-motion .cover-letter {animation:letter-wave 3.35s var(--letter-delay) ease-in-out infinite}
