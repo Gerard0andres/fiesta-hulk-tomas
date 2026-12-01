@@ -61,7 +61,12 @@ h1,h2 {font:400 clamp(2.65rem,8vw,6rem)/.98 var(--display);letter-spacing:.013em
 }
 .cover-content {width:min(100%,1010px);margin:auto;display:grid;justify-items:center}
 .cover-hero {position:relative;isolation:isolate;width:min(100%,480px,51svh)}
-.cover-frame {position:relative}
+.cover-frame {
+  position:relative;display:block;width:100%;padding:0;border:0;border-radius:16px;
+  background:transparent;touch-action:manipulation;
+}
+.cover-frame:disabled {cursor:default}
+.cover-frame:not(:disabled):active .cover-photo {filter:brightness(1.13)}
 .cover-photo {
   width:100%;height:auto;display:block;
   border:3px solid var(--ink);border-radius:16px;

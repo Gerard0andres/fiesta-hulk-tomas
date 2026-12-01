@@ -233,6 +233,25 @@ if ('IntersectionObserver' in window) {
 
 const wallIntro = cover.querySelector('.wall-intro');
 const wallControls = wallIntro.querySelector('.wall-controls');
+const coverPortrait = cover.querySelector('.cover-frame');
+const invitation = cover.closest('main');
+let portraitShake;
+
+coverPortrait.addEventListener('click', () => {
+  navigator.vibrate?.([75, 45, 115]);
+  if (motionPreference.matches || !invitation.animate) return;
+  portraitShake?.cancel();
+  portraitShake = invitation.animate([
+    {transform:'none'},
+    {transform:'translate(-8px, 3px)', offset:.13},
+    {transform:'translate(7px, -4px)', offset:.26},
+    {transform:'translate(-6px, 2px)', offset:.39},
+    {transform:'translate(5px, 2px)', offset:.54},
+    {transform:'translate(-3px, -1px)', offset:.72},
+    {transform:'translate(2px, 1px)', offset:.87},
+    {transform:'none'}
+  ], {duration:460, easing:'ease-out'});
+});
 
 function playWallImpact() {
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
@@ -257,22 +276,11 @@ function playWallImpact() {
   }
 }
 
-function sayCoverGreeting() {
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-  const greeting = new SpeechSynthesisUtterance('¡Atención, superhéroes!');
-  const voices = window.speechSynthesis.getVoices();
-  const voice = voices.find(item => item.lang.toLowerCase() === 'es-cl') ||
-    voices.find(item => item.lang.toLowerCase().startsWith('es'));
-  if (voice) greeting.voice = voice;
-  greeting.lang = voice?.lang || 'es-CL';
-  greeting.rate = .93;
-  window.speechSynthesis.speak(greeting);
-}
-
 function closeWallIntro() {
   cover.classList.remove('intro-ready', 'wall-breaking');
   document.body.classList.remove('intro-locked');
   wallIntro.hidden = true;
+  coverPortrait.disabled = false;
   cover.querySelector('.scroll').focus({preventScroll:true});
 }
 
@@ -282,14 +290,12 @@ document.body.classList.add('intro-locked');
 wallIntro.querySelector('.wall-open').addEventListener('click', () => {
   if (motionPreference.matches) {
     closeWallIntro();
-    sayCoverGreeting();
     return;
   }
   wallControls.hidden = true;
   cover.classList.remove('intro-ready');
   cover.classList.add('wall-breaking');
   playWallImpact();
-  sayCoverGreeting();
   setTimeout(closeWallIntro, 1210);
 }, {once:true});
 
