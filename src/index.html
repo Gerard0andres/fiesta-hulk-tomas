@@ -189,32 +189,20 @@
       <section class="hulk-run" aria-labelledby="run-title" hidden>
         <div class="run-heading">
           <h3 id="run-title">¡Tomás al rescate!</h3>
-          <button class="run-expand" type="button" aria-expanded="false">Ampliar pantalla</button>
-        </div>
-        <div class="run-hud">
-          <p class="run-level"></p>
-          <p class="run-score">Avance <strong></strong></p>
+          <p class="run-score">Superados <strong>0 / 4</strong></p>
         </div>
         <div class="run-stage" aria-hidden="true">
           <div class="run-buildings"></div>
           <div class="run-road"></div>
           <div class="run-hero"><img width="826" height="1477" alt="" loading="lazy" decoding="async"></div>
-          <div class="run-obstacle run-wall" hidden><i></i><i></i><i></i><i></i></div>
-          <div class="run-obstacle run-car" hidden><i></i></div>
-          <div class="run-obstacle run-gap" hidden></div>
-          <div class="run-obstacle run-robot" hidden><i></i><b></b></div>
+          <div class="run-obstacle run-wall"><i></i><i></i><i></i><i></i></div>
+          <div class="run-obstacle run-car"><i></i></div>
           <span class="run-burst" hidden></span>
         </div>
-        <p class="run-help" id="run-target">Supera cuatro niveles y enfrenta al jefe final.</p>
-        <button class="button run-start" type="button">Jugar</button>
-        <div class="run-controls" aria-describedby="run-target" hidden>
-          <button class="button" type="button" data-action="jump"><span aria-hidden="true">↑</span> Saltar</button>
-          <button class="button" type="button" data-action="smash"><span aria-hidden="true">↓</span> Aplastar</button>
-          <button class="button" type="button" data-action="power"><svg aria-hidden="true"><use href="#bolt"/></svg> Poder Hulk</button>
-        </div>
+        <p class="run-help">Toca el botón para romper muros y lanzar autos de juguete.</p>
+        <button class="button run-button" type="button" aria-describedby="run-help-live"><svg aria-hidden="true"><use href="#bolt"/></svg><span>Jugar</span></button>
         <p class="run-feedback" id="run-help-live" role="status"></p>
       </section>
-      <dialog class="run-dialog" aria-labelledby="run-title"></dialog>
     </div>
   </footer>
 </main>

@@ -327,104 +327,55 @@ queueScrollProgress();
 function setupHulkRun() {
   const game = document.querySelector('.hulk-run');
   const stage = game.querySelector('.run-stage');
-  const obstacles = Object.fromEntries(['wall', 'car', 'gap', 'robot'].map(
-    kind => [kind, stage.querySelector('.run-' + kind)]));
+  const wall = stage.querySelector('.run-wall');
+  const car = stage.querySelector('.run-car');
   const burst = stage.querySelector('.run-burst');
-  const levelText = game.querySelector('.run-level');
   const score = game.querySelector('.run-score strong');
-  const target = game.querySelector('.run-help');
   const feedback = game.querySelector('.run-feedback');
-  const start = game.querySelector('.run-start');
-  const controls = game.querySelector('.run-controls');
-  const expand = game.querySelector('.run-expand');
-  const dialog = document.querySelector('.run-dialog');
-  const home = document.createComment('Lugar del minijuego');
-  game.before(home);
-
-  const actionNames = {jump:'Saltar', smash:'Aplastar', power:'Poder Hulk'};
-  const actions = {jump:'¡SALTA!', smash:'¡BOOM!', power:'¡CRASH!'};
-  const wall = {name:'Muro', kind:'wall', moves:['power'], cleared:'¡Muro roto!'};
-  const car = {name:'Auto de juguete', kind:'car', moves:['power'], cleared:'¡Auto lanzado!'};
-  const gap = {name:'Grieta', kind:'gap', moves:['jump'], cleared:'¡Grieta superada!'};
-  const drone = {name:'Dron Chispa', kind:'robot', skin:'drone', moves:['power'], cleared:'¡Dron desactivado!'};
-  const shield = {name:'Robot Escudo', kind:'robot', skin:'shield', moves:['smash', 'power'], cleared:'¡Robot Escudo vencido!'};
-  const boss = {name:'Titán de Acero', kind:'robot', skin:'boss', moves:['jump', 'smash', 'power'], cleared:'¡Titán de Acero vencido!'};
-  const levels = [
-    {name:'Ciudad Hulk', speed:28, targets:[wall, gap, car]},
-    {name:'Laboratorio Chispa', speed:35, targets:[gap, drone, wall]},
-    {name:'Fábrica Escudo', speed:42, targets:[car, gap, shield]},
-    {name:'Torre del Titán', speed:49, targets:[wall, drone, boss]}
-  ];
-  let levelIndex = 0;
-  let targetIndex = 0;
-  let moveIndex = 0;
+  const button = game.querySelector('.run-button');
+  const label = button.querySelector('span');
+  const goal = 4;
+  let hits = 0;
   let phase = 'idle';
-  let x = 76;
+  let x = 92;
   let visible = !('IntersectionObserver' in window);
   let previousTime;
   let hitTime = 0;
   let frame = 0;
-  let inlineScroll = 0;
 
-  function showOpponent() {
-    const level = levels[levelIndex];
-    const opponent = level.targets[targetIndex];
-    stage.dataset.level = String(levelIndex + 1);
-    stage.dataset.skin = opponent.skin || '';
+  function showObstacle() {
     stage.style.setProperty('--obstacle-x', x + '%');
-    for (const [kind, element] of Object.entries(obstacles)) element.hidden = kind !== opponent.kind;
-    levelText.textContent = 'Nivel ' + (levelIndex + 1) + ' · ' + level.name;
-    score.textContent = targetIndex + ' / ' + level.targets.length;
-    const action = opponent.moves[moveIndex];
-    controls.dataset.next = action;
-    const defense = opponent.moves.length > 1 ? ' (' + (moveIndex + 1) + '/' + opponent.moves.length + ')' : '';
-    target.textContent = opponent.name + defense + ' · ' + actionNames[action];
+    wall.hidden = hits % 2 !== 0;
+    car.hidden = !wall.hidden;
   }
 
   function finishImpact() {
     burst.hidden = true;
     stage.classList.remove('is-hitting');
-    delete stage.dataset.action;
-    const level = levels[levelIndex];
-    const opponent = level.targets[targetIndex];
-    if (moveIndex + 1 < opponent.moves.length) {
-      moveIndex++;
-      phase = 'running';
-      x = 65;
-      showOpponent();
+    if (hits === goal) {
+      phase = 'finished';
+      stage.classList.remove('is-moving');
+      wall.hidden = car.hidden = true;
+      feedback.textContent = '¡Misión cumplida! Superaste los cuatro obstáculos.';
+      label.textContent = 'Volver a jugar';
       return;
     }
-    moveIndex = 0;
-    targetIndex++;
-    score.textContent = targetIndex + ' / ' + level.targets.length;
-    if (targetIndex < level.targets.length) {
-      phase = 'running';
-      x = motionPreference.matches ? 72 : 94;
-      showOpponent();
-      return;
-    }
-    const finished = levelIndex === levels.length - 1;
-    phase = finished ? 'finished' : 'between';
-    for (const element of Object.values(obstacles)) element.hidden = true;
-    controls.hidden = true;
-    start.hidden = false;
-    start.textContent = finished ? 'Volver a jugar' : 'Siguiente nivel';
-    target.textContent = finished ? '¡Misión cumplida! Tomás salvó la ciudad.' : '¡Nivel superado!';
-    feedback.textContent = finished ? 'Completaste los cuatro niveles.' : 'A continuación · ' + levels[levelIndex + 1].name;
-    if (game.contains(document.activeElement) || document.activeElement === document.body) {
-      start.focus({preventScroll:true});
-    }
+    phase = 'running';
+    x = motionPreference.matches ? 70 : 103;
+    showObstacle();
   }
 
-  function hitOpponent() {
-    const opponent = levels[levelIndex].targets[targetIndex];
+  function hitObstacle() {
     phase = 'hitting';
     hitTime = 0;
+    hits++;
+    score.textContent = hits + ' / ' + goal;
     stage.classList.remove('is-charged');
     stage.classList.add('is-hitting');
-    burst.textContent = actions[opponent.moves[moveIndex]];
+    burst.textContent = car.hidden ? '¡CRASH!' : '¡ZAS!';
     burst.hidden = false;
-    feedback.textContent = moveIndex + 1 < opponent.moves.length ? '¡Funcionó! Prepárate para su siguiente ataque.' : opponent.cleared;
+    const obstacle = car.hidden ? '¡Muro roto!' : '¡Auto lanzado!';
+    feedback.textContent = obstacle + ' ' + hits + ' de ' + goal + ' obstáculos superados.';
     if (motionPreference.matches) finishImpact();
   }
 
@@ -434,14 +385,14 @@ function setupHulkRun() {
     previousTime = now;
     if (phase === 'hitting') {
       hitTime += elapsed;
-      if (hitTime >= .59) finishImpact();
+      if (hitTime >= .52) finishImpact();
     } else {
-      const contact = stage.clientWidth < 440 ? 41 : 34;
+      const contact = stage.clientWidth < 440 ? 39 : 33;
       const charged = phase === 'charged';
-      x -= elapsed * (charged ? 150 : levels[levelIndex].speed);
+      x -= elapsed * (charged ? 150 : 29);
       if (charged && x <= contact) {
         x = contact;
-        hitOpponent();
+        hitObstacle();
       } else if (x < -30) {
         x = 103;
       }
@@ -451,8 +402,8 @@ function setupHulkRun() {
   }
 
   function updateAnimation() {
-    const playing = ['running', 'charged', 'hitting'].includes(phase);
-    const moving = playing && (visible || dialog.open) && !document.hidden && !motionPreference.matches;
+    const playing = !['idle', 'finished'].includes(phase);
+    const moving = playing && visible && !document.hidden && !motionPreference.matches;
     stage.classList.toggle('is-moving', moving);
     if (moving && !frame) frame = requestAnimationFrame(step);
     if (!moving) {
@@ -462,76 +413,38 @@ function setupHulkRun() {
     }
   }
 
-  start.addEventListener('click', () => {
-    levelIndex = phase === 'between' ? levelIndex + 1 : 0;
-    targetIndex = moveIndex = 0;
-    x = motionPreference.matches ? 72 : 91;
-    phase = 'running';
-    start.hidden = true;
-    controls.hidden = false;
-    feedback.textContent = 'Usa el control indicado para superar el obstáculo.';
-    showOpponent();
-    controls.querySelector('[data-action="jump"]').focus({preventScroll:true});
-    updateAnimation();
-  });
-
-  controls.addEventListener('click', event => {
-    const control = event.target.closest('button[data-action]');
-    if (!control || phase !== 'running') return;
-    const action = control.dataset.action;
-    const expected = levels[levelIndex].targets[targetIndex].moves[moveIndex];
-    if (action !== expected) {
-      feedback.textContent = 'Prueba con «' + actionNames[expected] + '».';
-      return;
+  button.addEventListener('click', () => {
+    if (phase === 'idle' || phase === 'finished') {
+      hits = 0;
+      x = motionPreference.matches ? 70 : 92;
+      phase = 'running';
+      score.textContent = '0 / ' + goal;
+      feedback.textContent = '¡Tomás está listo! Activa su poder.';
+      label.textContent = '¡Poder Hulk!';
+      showObstacle();
+    } else if (phase === 'running') {
+      if (motionPreference.matches) {
+        hitObstacle();
+      } else {
+        phase = 'charged';
+        if (x < 30) x = 80;
+        stage.classList.add('is-charged');
+      }
     }
-    stage.dataset.action = action;
-    if (motionPreference.matches) {
-      hitOpponent();
-    } else {
-      phase = 'charged';
-      if (x < 30) x = 80;
-      stage.classList.add('is-charged');
-    }
-    updateAnimation();
-  });
-
-  expand.hidden = typeof dialog.showModal !== 'function';
-  expand.addEventListener('click', () => {
-    if (dialog.open) {
-      dialog.close();
-      return;
-    }
-    inlineScroll = window.scrollY;
-    dialog.append(game);
-    dialog.showModal();
-    document.documentElement.classList.add('game-expanded');
-    expand.textContent = 'Cerrar pantalla';
-    expand.setAttribute('aria-expanded', 'true');
-    expand.focus({preventScroll:true});
-    updateAnimation();
-  });
-  dialog.addEventListener('close', () => {
-    home.after(game);
-    document.documentElement.classList.remove('game-expanded');
-    expand.textContent = 'Ampliar pantalla';
-    expand.setAttribute('aria-expanded', 'false');
-    window.scrollTo({top:inlineScroll, behavior:'instant'});
-    expand.focus({preventScroll:true});
     updateAnimation();
   });
 
   stage.querySelector('img').src = document.querySelector('.birthday-jump').getAttribute('src');
-  showOpponent();
-  target.textContent = 'Supera cuatro niveles y enfrenta al jefe final.';
+  showObstacle();
   game.hidden = false;
   document.addEventListener('visibilitychange', updateAnimation);
   motionPreference.addEventListener('change', () => {
     if (motionPreference.matches) {
       if (phase === 'hitting') finishImpact();
-      if (phase === 'charged') hitOpponent();
+      if (phase === 'charged') hitObstacle();
       if (phase === 'running') {
-        x = 72;
-        showOpponent();
+        x = 70;
+        showObstacle();
       }
     }
     updateAnimation();
